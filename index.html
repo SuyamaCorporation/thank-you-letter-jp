@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お礼状文例ビルダ — アプリ工場 #210</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif; }
+  input:focus, select:focus { outline: none; box-shadow: 0 0 0 3px rgba(251,146,60,0.35); }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { animation: fadeIn 0.4s ease both; }
+  .letter-preview {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+    line-height: 2.1;
+    background: linear-gradient(135deg, #fff9f5 0%, #fff5ee 100%);
+    border-left: 4px solid #f59e0b;
+  }
+  .recent-card:hover { transform: translateY(-2px); }
+  .recent-card { transition: all 0.2s ease; }
+  @keyframes copyAnim { 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
+  .copy-anim { animation: copyAnim 0.3s ease; }
+</style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 min-h-screen">
+
+<header class="bg-gradient-to-r from-rose-500 via-amber-500 to-orange-400 text-white shadow-xl">
+  <div class="max-w-4xl mx-auto px-6 py-10">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="text-4xl">✉️</span>
+      <span class="text-sm bg-white/20 px-3 py-1 rounded-full font-medium">アプリ工場 #210</span>
+    </div>
+    <h1 class="text-4xl md:text-5xl font-bold mb-2">お礼状文例ビルダ</h1>
+    <p class="text-rose-100 text-lg">シーン・宛名・季語を選ぶだけで、拝啓〜敬具の本文を生成。</p>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 py-8 space-y-6">
+
+  <!-- 入力フォーム -->
+  <section class="bg-white rounded-2xl shadow-lg p-6" aria-label="お礼状入力">
+    <h2 class="text-xl font-bold text-slate-700 mb-4 font-sans">📝 情報を入力</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
+
+      <div>
+        <label for="scene" class="block text-xs font-semibold text-slate-500 mb-1">🎭 シーン</label>
+        <select id="scene" aria-label="シーン選択" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-xl text-slate-800 transition text-sm">
+          <option value="取引">💼 取引先へのお礼</option>
+          <option value="採用">🤝 採用内定のお礼</option>
+          <option value="就職祝">🎊 就職祝いのお礼</option>
+          <option value="結婚祝">💍 結婚祝いのお礼</option>
+          <option value="お中元">🎁 お中元のお礼</option>
+          <option value="お歳暮">🎍 お歳暮のお礼</option>
+          <option value="面接">👔 面接のお礼</option>
+          <option value="研修">📚 研修・指導のお礼</option>
+          <option value="贈り物">🎀 贈り物のお礼</option>
+          <option value="個人">🌸 個人的なお礼</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="honorific" class="block text-xs font-semibold text-slate-500 mb-1">👤 宛名の敬称</label>
+        <select id="honorific" aria-label="敬称" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-xl text-slate-800 transition text-sm">
+          <option value="様">様（個人）</option>
+          <option value="御中">御中（会社・団体）</option>
+          <option value="先生">先生</option>
+          <option value="殿">殿（公文書・目上）</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="recipientName" class="block text-xs font-semibold text-slate-500 mb-1">📋 宛名（会社名または氏名）</label>
+        <input id="recipientName" type="text" placeholder="山田 花子" aria-label="宛名" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-xl text-slate-800 transition text-sm" />
+      </div>
+
+      <div>
+        <label for="senderName" class="block text-xs font-semibold text-slate-500 mb-1">✍️ 差出人（自分の名前）</label>
+        <input id="senderName" type="text" placeholder="鈴木 一郎" aria-label="差出人名前" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-xl text-slate-800 transition text-sm" />
+      </div>
+
+      <div>
+        <label for="thankFor" class="block text-xs font-semibold text-slate-500 mb-1">🎯 お礼の対象</label>
+        <input id="thankFor" type="text" placeholder="先日のご会食" aria-label="お礼の対象" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-xl text-slate-800 transition text-sm" />
+      </div>
+
+      <div>
+        <label for="season" class="block text-xs font-semibold text-slate-500 mb-1">🌸 季語（時候の挨拶）</label>
+        <select id="season" aria-label="季語" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-xl text-slate-800 transition text-sm">
+          <option value="春_陽春">🌸 春 — 陽春の候</option>
+          <option value="春_桜花">🌸 春 — 桜花の候</option>
+          <option value="春_新緑">🍃 春 — 新緑の候</option>
+          <option value="夏_盛夏">☀️ 夏 — 盛夏の候</option>
+          <option value="夏_梅雨">🌧️ 夏 — 梅雨の候</option>
+          <option value="夏_炎暑">🌡️ 夏 — 炎暑の候</option>
+          <option value="秋_初秋">🍂 秋 — 初秋の候</option>
+          <option value="秋_秋涼">🍁 秋 — 秋涼の候</option>
+          <option value="秋_紅葉">🍁 秋 — 紅葉の候</option>
+          <option value="冬_師走">❄️ 冬 — 師走の候</option>
+          <option value="冬_寒冷">⛄ 冬 — 寒冷の候</option>
+          <option value="冬_歳末">🎍 冬 — 歳末の候</option>
+        </select>
+      </div>
+
+    </div>
+
+    <p id="formError" class="text-red-500 text-sm mt-3 hidden font-sans" role="alert"></p>
+    <button id="generateBtn" class="mt-5 w-full bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-bold py-3 rounded-xl transition shadow-md active:scale-95 text-lg font-sans" aria-label="文例を生成">
+      📜 文例を生成
+    </button>
+  </section>
+
+  <!-- プレビュー -->
+  <section id="previewSection" class="hidden fade-in" aria-label="お礼状プレビュー">
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-rose-100 to-amber-100 px-6 py-3 flex items-center justify-between font-sans">
+        <h2 class="text-lg font-bold text-slate-700">📄 プレビュー</h2>
+        <button id="copyBtn" class="bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold px-5 py-2 rounded-xl transition active:scale-95 shadow text-sm hover:from-rose-600 hover:to-amber-600" aria-label="クリップボードにコピー">
+          📋 コピー
+        </button>
+      </div>
+      <div class="letter-preview px-8 py-6 text-slate-800 text-sm" id="letterBody" aria-label="お礼状本文"></div>
+    </div>
+  </section>
+
+  <!-- 最近作った3件 -->
+  <section class="bg-white rounded-2xl shadow-lg p-6 font-sans" aria-label="最近作った文例">
+    <h2 class="text-xl font-bold text-slate-700 mb-4">🕐 最近作った文例（最大3件）</h2>
+    <div id="recentList" class="space-y-3"></div>
+    <p id="recentEmpty" class="text-slate-400 text-center py-6 text-sm">まだ生成した文例がありません。</p>
+  </section>
+
+</main>
+
+<script>
+const STORAGE_KEY = 'app-factory-thank-you-letter-jp-v1';
+let stored = { recent: [], senderName: '' };
+try { const s = localStorage.getItem(STORAGE_KEY); if(s) stored = JSON.parse(s); } catch(e){}
+if(!Array.isArray(stored.recent)) stored.recent = [];
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(stored)); }
+
+if(stored.senderName) document.getElementById('senderName').value = stored.senderName;
+
+// 自動で現在の月から季語を推奨
+(function setDefaultSeason() {
+  const m = new Date().getMonth()+1;
+  const sel = document.getElementById('season');
+  if(m===3||m===4) sel.value = '春_陽春';
+  else if(m===5) sel.value = '春_新緑';
+  else if(m===6) sel.value = '夏_梅雨';
+  else if(m===7||m===8) sel.value = '夏_盛夏';
+  else if(m===9) sel.value = '秋_初秋';
+  else if(m===10) sel.value = '秋_秋涼';
+  else if(m===11) sel.value = '秋_紅葉';
+  else if(m===12) sel.value = '冬_師走';
+  else if(m===1) sel.value = '冬_寒冷';
+  else sel.value = '冬_歳末';
+})();
+
+function getSeasonLabel(val) {
+  const map = {
+    '春_陽春':'陽春','春_桜花':'桜花','春_新緑':'新緑',
+    '夏_盛夏':'盛夏','夏_梅雨':'梅雨','夏_炎暑':'炎暑',
+    '秋_初秋':'初秋','秋_秋涼':'秋涼','秋_紅葉':'紅葉',
+    '冬_師走':'師走','冬_寒冷':'寒冷','冬_歳末':'歳末'
+  };
+  return map[val] || '陽春';
+}
+
+function getSeasonClose(val) {
+  const season = val.split('_')[0];
+  if(season==='春') return 'ますます春らしい季節となりましたが、';
+  if(season==='夏') return '暑い日が続いておりますが、';
+  if(season==='秋') return '秋の涼しさが心地よい季節となりましたが、';
+  return '寒さ厳しい折ではありますが、';
+}
+
+const TEMPLATES = {
+  '取引': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、ますますご繁栄のこととお喜び申し上げます。
+
+このたびは、${d.thankFor}においては格別のご配慮を賜りまして、誠にありがとうございました。
+
+おかげさまで、充実した時間を過ごすことができました。今後とも変わらぬご支援のほどよろしくお願い申し上げます。
+
+取り急ぎ、お礼申し上げます。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  '採用': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、ますますご清栄のこととお喜び申し上げます。
+
+このたびは、${d.thankFor}をいただきましたこと、誠にありがとうございます。
+
+貴社のご期待に沿えるよう、入社後も精一杯努力してまいる所存でございます。まずは略儀ながら、書中にてお礼申し上げます。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  '就職祝': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、ますますご健勝のこととお喜び申し上げます。
+
+先日は${d.thankFor}を頂戴し、心より感謝申し上げます。お気持ちがとても嬉しく、励みになりました。
+
+新しい職場でも誠心誠意努力してまいります。今後とも変わらぬご厚誼を賜りますようお願い申し上げます。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  '結婚祝': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、ますますお幸せのこととお喜び申し上げます。
+
+このたびは${d.thankFor}をいただき、誠にありがとうございます。心温まるお心遣いに深く感謝申し上げます。
+
+二人で力を合わせ、幸せな家庭を築いてまいります。今後とも末永くよろしくお願いいたします。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  'お中元': (d) => `拝啓　盛夏の候、${d.recipientOrg}におかれましては、ますますご清栄のこととお喜び申し上げます。
+
+このたびは、お中元の品をお贈りいただき誠にありがとうございます。いつもお心にかけてくださり、心より感謝申し上げます。
+
+暑い日が続きますが、どうぞご自愛ください。まずは略儀ながら、書中にてお礼申し上げます。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  'お歳暮': (d) => `拝啓　歳末の候、${d.recipientOrg}におかれましては、ますますご清祥のこととお喜び申し上げます。
+
+このたびは、お歳暮の品を頂戴し誠にありがとうございます。一年の締めくくりにお心遣いをいただき、深く感謝申し上げます。
+
+来年もどうぞよろしくお願い申し上げます。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  '面接': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、ますますご繁栄のこととお喜び申し上げます。
+
+このたびは、${d.thankFor}のお時間をいただきまして誠にありがとうございました。貴社の業務内容についてより深く理解することができ、大変有意義な機会となりました。
+
+引き続きどうぞよろしくお願い申し上げます。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  '研修': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、ますますご清栄のこととお喜び申し上げます。
+
+このたびは、${d.thankFor}をいただき、誠にありがとうございました。先生のご指導のおかげで、多くの知識と経験を得ることができました。
+
+ご教示いただいたことを活かし、今後も精進してまいります。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  '贈り物': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、ますますご健勝のこととお喜び申し上げます。
+
+このたびは、${d.thankFor}をお贈りいただき、心よりお礼申し上げます。大切に使わせていただきます。
+
+ちょっとしたことではございますが、お礼まで申し上げます。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+
+  '個人': (d) => `拝啓　${d.season}の候、${d.recipientOrg}におかれましては、お変わりなくお過ごしのことと存じます。
+
+先日は${d.thankFor}をいただき、誠にありがとうございました。おかげさまで、大変助かりました。心よりお礼申し上げます。
+
+また近いうちにゆっくりお話しできればと思っております。今後ともどうぞよろしくお願いいたします。
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　敬具
+${d.senderLine}`,
+};
+
+function buildLetter(scene, recipientName, honorific, senderName, thankFor, seasonVal) {
+  const season = getSeasonLabel(seasonVal) + 'の候';
+  const recipientOrg = recipientName ? `${recipientName}${honorific}` : `○○${honorific}`;
+  const senderLine = senderName || '　○○　○○';
+  const d = { season, recipientOrg, senderName: senderLine, thankFor: thankFor || 'いただいたご厚意' };
+  const tpl = TEMPLATES[scene] || TEMPLATES['個人'];
+  return tpl(d);
+}
+
+function renderRecent() {
+  const list = document.getElementById('recentList');
+  const empty = document.getElementById('recentEmpty');
+  list.innerHTML = '';
+  if(stored.recent.length === 0){ empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  stored.recent.slice().reverse().forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'recent-card bg-rose-50 border border-rose-200 rounded-xl p-4 cursor-pointer';
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label',`シーン: ${r.scene}`);
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-semibold">${r.scene}</span>
+          <p class="text-sm text-slate-700 mt-1 font-sans">宛名: ${r.recipientName}${r.honorific} / ${r.thankFor}</p>
+          <p class="text-xs text-slate-400 mt-0.5 font-sans">${r.date}</p>
+        </div>
+        <span class="text-slate-300 text-lg shrink-0">✉️</span>
+      </div>`;
+    card.addEventListener('click', () => {
+      document.getElementById('scene').value = r.scene;
+      document.getElementById('honorific').value = r.honorific;
+      document.getElementById('recipientName').value = r.recipientName;
+      document.getElementById('senderName').value = r.senderName;
+      document.getElementById('thankFor').value = r.thankFor;
+      document.getElementById('season').value = r.seasonVal;
+      generateLetter();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    list.appendChild(card);
+  });
+}
+
+function generateLetter() {
+  const scene        = document.getElementById('scene').value;
+  const recipientName= document.getElementById('recipientName').value.trim();
+  const honorific    = document.getElementById('honorific').value;
+  const senderName   = document.getElementById('senderName').value.trim();
+  const thankFor     = document.getElementById('thankFor').value.trim();
+  const seasonVal    = document.getElementById('season').value;
+  const errEl        = document.getElementById('formError');
+
+  if(!recipientName){ errEl.textContent='宛名を入力してください'; errEl.classList.remove('hidden'); return; }
+  if(!senderName){    errEl.textContent='差出人名を入力してください'; errEl.classList.remove('hidden'); return; }
+  if(!thankFor){      errEl.textContent='お礼の対象を入力してください'; errEl.classList.remove('hidden'); return; }
+  errEl.classList.add('hidden');
+
+  stored.senderName = senderName;
+  const text = buildLetter(scene, recipientName, honorific, senderName, thankFor, seasonVal);
+
+  const preview = document.getElementById('previewSection');
+  preview.classList.remove('hidden');
+  document.getElementById('letterBody').innerHTML = text.replace(/\n/g,'<br>');
+
+  // 最近作った3件に追加
+  const now = new Date();
+  const date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  stored.recent.push({ scene, recipientName, honorific, senderName, thankFor, seasonVal, date });
+  if(stored.recent.length > 3) stored.recent = stored.recent.slice(-3);
+  save();
+  renderRecent();
+}
+
+document.getElementById('generateBtn').addEventListener('click', generateLetter);
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const text = document.getElementById('letterBody').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    const orig = btn.textContent;
+    btn.textContent = '✅ コピー完了！';
+    btn.classList.add('copy-anim');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copy-anim'); }, 1800);
+  }).catch(() => {
+    alert('クリップボードへのコピーに失敗しました。手動でコピーしてください。');
+  });
+});
+
+renderRecent();
+</script>
+</body>
+</html>
